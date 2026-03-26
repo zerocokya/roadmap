@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 취업 로드맵</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0d0f14;
+  --bg2: #13151c;
+  --bg3: #1a1d27;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8eaf0;
+  --text2: #8b90a0;
+  --text3: #555a6b;
+
+  --teal:   #2dd4bf;
+  --teal-bg: rgba(45,212,191,0.08);
+  --teal-border: rgba(45,212,191,0.25);
+
+  --blue:   #60a5fa;
+  --blue-bg: rgba(96,165,250,0.08);
+  --blue-border: rgba(96,165,250,0.25);
+
+  --amber:  #fbbf24;
+  --amber-bg: rgba(251,191,36,0.08);
+  --amber-border: rgba(251,191,36,0.25);
+
+  --green:  #4ade80;
+  --green-bg: rgba(74,222,128,0.08);
+  --green-border: rgba(74,222,128,0.25);
+
+  --purple: #a78bfa;
+  --purple-bg: rgba(167,139,250,0.08);
+  --purple-border: rgba(167,139,250,0.25);
+
+  --coral:  #fb7185;
+  --coral-bg: rgba(251,113,133,0.08);
+  --coral-border: rgba(251,113,133,0.25);
+
+  --gray-bg: rgba(255,255,255,0.04);
+  --gray-border: rgba(255,255,255,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 24px 80px;
+}
+
+.wrapper { max-width: 1080px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  margin-bottom: 48px;
+}
+.header-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.subtitle {
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+/* SPEC BADGES */
+.spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 48px;
+  align-items: center;
+}
+.spec-label {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  margin-right: 4px;
+}
+.badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.badge.now    { background: var(--gray-bg); border: 1px solid var(--gray-border); color: var(--text2); }
+.badge.teal   { background: var(--teal-bg); border: 1px solid var(--teal-border); color: var(--teal); }
+.badge.amber  { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+.badge.green  { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
+.badge.plus   { background: transparent; border: 1px dashed var(--border2); color: var(--text3); font-style: italic; }
+
+/* SECTION TITLE */
+.section-title {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.15em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* PHASE GRID */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.phase {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.phase:hover { border-color: var(--border2); }
+.phase-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.phase-period {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.phase-title {
+  font-size: 11px;
+  color: var(--text2);
+  margin-bottom: 14px;
+  font-weight: 300;
+}
+.phase-items { display: flex; flex-direction: column; gap: 6px; }
+.phase-item {
+  font-size: 12px;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.5;
+}
+.phase-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.phase-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 12px 12px 0 0;
+}
+.c-teal   .phase-accent { background: var(--teal); }
+.c-teal   .phase-dot    { background: var(--teal); }
+.c-amber  .phase-accent { background: var(--amber); }
+.c-amber  .phase-dot    { background: var(--amber); }
+.c-green  .phase-accent { background: var(--green); }
+.c-green  .phase-dot    { background: var(--green); }
+.c-purple .phase-accent { background: var(--purple); }
+.c-purple .phase-dot    { background: var(--purple); }
+
+/* TIMELINE TABLE */
+.timeline-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+.timeline-header {
+  display: grid;
+  grid-template-columns: 130px repeat(10, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.tl-head-cell {
+  padding: 10px 8px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.tl-head-cell:last-child { border-right: none; }
+.tl-head-cell.half { color: var(--text2); }
+.tl-head-cell.first { text-align: left; padding-left: 16px; }
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 130px repeat(10, 1fr);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.tl-row:last-child { border-bottom: none; }
+.tl-row:hover { background: rgba(255,255,255,0.02); }
+
+.tl-label {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.tl-icon { font-size: 13px; }
+
+.tl-cell {
+  border-right: 1px solid var(--border);
+  padding: 8px 4px;
+  position: relative;
+}
+.tl-cell:last-child { border-right: none; }
+
+/* event blocks inside cells */
+.ev {
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+  white-space: nowrap;
+  display: block;
+}
+.ev.teal   { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+.ev.blue   { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+.ev.amber  { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.ev.green  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.ev.purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+.ev.coral  { background: var(--coral-bg); color: var(--coral); border: 1px solid var(--coral-border); }
+.ev.gray   { background: var(--gray-bg); color: var(--text2); border: 1px solid var(--gray-border); }
+.ev.dashed { background: transparent; color: var(--text3); border: 1px dashed var(--border2); }
+
+/* spanning blocks — spans multiple cells */
+.span-wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* PRIORITY TABLE */
+.priority-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+.priority-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.priority-wrap th {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+.priority-wrap td {
+  padding: 11px 16px;
+  font-size: 12px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.priority-wrap tr:last-child td { border-bottom: none; }
+.priority-wrap tr:hover td { background: rgba(255,255,255,0.015); }
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.r1 { background: rgba(251,191,36,0.15); color: var(--amber); border: 1px solid var(--amber-border); }
+.r2 { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid var(--blue-border); }
+.r3 { background: rgba(74,222,128,0.10); color: var(--green); border: 1px solid var(--green-border); }
+.r4 { background: rgba(167,139,250,0.10); color: var(--purple); border: 1px solid var(--purple-border); }
+.r5 { background: rgba(251,113,133,0.10); color: var(--coral); border: 1px solid var(--coral-border); }
+
+.rank-cell { display: flex; align-items: center; gap: 8px; }
+.rank-name { font-weight: 500; font-size: 13px; }
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-right: 4px;
+  font-weight: 500;
+}
+.tag.new    { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.tag.up     { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.tag.same   { background: var(--gray-bg); color: var(--text3); border: 1px solid var(--gray-border); }
+.tag.target { background: var(--coral-bg); color: var(--coral); border: 1px solid var(--coral-border); }
+
+.note-text { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+/* CHECKLIST */
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.check-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.check-card-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.check-card-title .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.check-item:last-child { margin-bottom: 0; }
+.check-box {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border2);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.check-box.done { background: var(--teal-bg); border-color: var(--teal-border); }
+.check-box.done::after { content: '✓'; font-size: 9px; color: var(--teal); }
+
+/* FOOTER NOTE */
+.footer-note {
+  background: var(--bg2);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.footer-note .icon { color: var(--amber); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 40px 0;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .phases { grid-template-columns: 1fr 1fr; }
+  .checklist { grid-template-columns: 1fr; }
+  .timeline-wrap { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-label">취업 준비 로드맵 · 2026</div>
+    <h1>공기업 사무직 전략 플랜</h1>
+    <div class="subtitle">2026년 3월 → 12월 · 코레일 1순위 기준 · 하반기 완성 스펙 반영</div>
+  </header>
+
+  <!-- SPEC BADGES -->
+  <div class="section-title">현재 스펙 → 목표 스펙</div>
+  <div class="spec-row">
+    <span class="spec-label">현재</span>
+    <span class="badge now">토익 765</span>
+    <span class="badge teal">한국사 1급</span>
+    <span class="badge teal">컴활 1급</span>
+    <span class="badge now">경영학 3회독</span>
+    <span class="badge now">NCS 기본</span>
+    <span style="color:var(--text3);padding:0 4px;">→</span>
+    <span class="spec-label">취득 목표</span>
+    <span class="badge amber">철도교통안전관리자 (4월)</span>
+    <span class="badge amber">유통관리사 2급 (6월)</span>
+    <span class="badge green">토익 870~900+ (7월)</span>
+    <span class="badge plus">→ 한전·발전5사 서류 진입 가능</span>
+  </div>
+
+  <!-- PHASE OVERVIEW -->
+  <div class="section-title">4단계 전략 개요</div>
+  <div class="phases">
+    <div class="phase c-teal">
+      <div class="phase-accent"></div>
+      <div class="phase-num">PHASE 01</div>
+      <div class="phase-period">3월 ~ 4월</div>
+      <div class="phase-title">필기 집중 구간</div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="phase-dot"></div><span>코레일 3/28 필기</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>심평원 4/25 필기</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>철도안전관리자 취득</span></div>
+      </div>
+    </div>
+    <div class="phase c-amber">
+      <div class="phase-accent"></div>
+      <div class="phase-num">PHASE 02</div>
+      <div class="phase-period">5월 ~ 6월</div>
+      <div class="phase-title">자격증 완성 구간</div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="phase-dot"></div><span>유통관리사 2급 취득</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>코레일·심평원 최종 결과</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>토익 재응시 준비 시작</span></div>
+      </div>
+    </div>
+    <div class="phase c-green">
+      <div class="phase-accent"></div>
+      <div class="phase-num">PHASE 03</div>
+      <div class="phase-period">7월 ~ 8월</div>
+      <div class="phase-title">스펙 완성 + 하반기 준비</div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="phase-dot"></div><span>토익 870~900+ 취득</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>한전·발전5사 공고 모니터링</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>하반기 NCS 재정비</span></div>
+      </div>
+    </div>
+    <div class="phase c-purple">
+      <div class="phase-accent"></div>
+      <div class="phase-num">PHASE 04</div>
+      <div class="phase-period">9월 ~ 12월</div>
+      <div class="phase-title">하반기 전면 지원</div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="phase-dot"></div><span>코레일 하반기 (10~11월)</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>건보공단·국민연금 (10~11월)</span></div>
+        <div class="phase-item"><div class="phase-dot"></div><span>한전·발전5사 신규 진입</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section-title">월별 상세 일정표</div>
+  <div class="timeline-wrap">
+    <div class="timeline-header">
+      <div class="tl-head-cell first">구분</div>
+      <div class="tl-head-cell">3월</div>
+      <div class="tl-head-cell">4월</div>
+      <div class="tl-head-cell">5월</div>
+      <div class="tl-head-cell">6월</div>
+      <div class="tl-head-cell">7월</div>
+      <div class="tl-head-cell">8월</div>
+      <div class="tl-head-cell">9월</div>
+      <div class="tl-head-cell">10월</div>
+      <div class="tl-head-cell">11월</div>
+      <div class="tl-head-cell">12월</div>
+    </div>
+
+    <!-- 코레일 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">🚆</span>코레일</div>
+      <div class="tl-cell"><span class="ev teal">3/28 필기</span></div>
+      <div class="tl-cell"><span class="ev teal">면접</span></div>
+      <div class="tl-cell"><span class="ev teal">최종발표</span></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev dashed">공고 예정</span></div>
+      <div class="tl-cell"><span class="ev teal">서류접수</span></div>
+      <div class="tl-cell"><span class="ev teal">필기·면접</span></div>
+      <div class="tl-cell"><span class="ev teal">최종발표</span></div>
+    </div>
+
+    <!-- 심평원 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">🏥</span>심평원</div>
+      <div class="tl-cell"><span class="ev blue">서류마감</span></div>
+      <div class="tl-cell"><span class="ev blue">4/25 필기</span></div>
+      <div class="tl-cell"><span class="ev blue">면접</span></div>
+      <div class="tl-cell"><span class="ev blue">6/10 최종</span></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev dashed">하반기 공고?</span></div>
+      <div class="tl-cell"><span class="ev blue">서류·필기</span></div>
+      <div class="tl-cell"><span class="ev blue">면접</span></div>
+      <div class="tl-cell"></div>
+    </div>
+
+    <!-- 건보공단 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">🏦</span>건보공단</div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev dashed">공고 예정</span></div>
+      <div class="tl-cell"><span class="ev purple">서류접수</span></div>
+      <div class="tl-cell"><span class="ev purple">필기</span></div>
+      <div class="tl-cell"><span class="ev purple">면접</span></div>
+      <div class="tl-cell"><span class="ev purple">최종발표</span></div>
+    </div>
+
+    <!-- 국민연금 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">💰</span>국민연금</div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev dashed">공고 예정</span></div>
+      <div class="tl-cell"><span class="ev purple">서류접수</span></div>
+      <div class="tl-cell"><span class="ev purple">필기</span></div>
+      <div class="tl-cell"><span class="ev purple">면접·발표</span></div>
+    </div>
+
+    <!-- 한전 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">⚡</span>한전</div>
+      <div class="tl-cell"><span class="ev gray">토익 부족</span></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev dashed">공고 예정</span></div>
+      <div class="tl-cell"><span class="ev coral">서류접수</span></div>
+      <div class="tl-cell"><span class="ev coral">필기</span></div>
+      <div class="tl-cell"><span class="ev coral">면접</span></div>
+      <div class="tl-cell"><span class="ev coral">최종발표</span></div>
+    </div>
+
+    <!-- 발전5사 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">🔋</span>발전5사</div>
+      <div class="tl-cell"><span class="ev gray">토익 부족</span></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev dashed">공고 예정</span></div>
+      <div class="tl-cell"><span class="ev coral">서류접수</span></div>
+      <div class="tl-cell"><span class="ev coral">필기</span></div>
+      <div class="tl-cell"><span class="ev coral">면접</span></div>
+      <div class="tl-cell"></div>
+    </div>
+
+    <!-- 자격증 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">📜</span>자격증</div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev amber">철도안전<br>관리자</span></div>
+      <div class="tl-cell"><span class="ev amber">유통관리사<br>2급 준비</span></div>
+      <div class="tl-cell"><span class="ev amber">유통관리사<br>2급 취득</span></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+    </div>
+
+    <!-- 토익 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">📝</span>토익</div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"><span class="ev green">응시 준비</span></div>
+      <div class="tl-cell"><span class="ev green">응시</span></div>
+      <div class="tl-cell"><span class="ev green">870~900+<br>목표</span></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+    </div>
+
+    <!-- NCS 학습 -->
+    <div class="tl-row">
+      <div class="tl-label"><span class="tl-icon">📚</span>NCS 학습</div>
+      <div class="tl-cell"><span class="ev teal">코레일<br>집중</span></div>
+      <div class="tl-cell"><span class="ev blue">심평원<br>집중</span></div>
+      <div class="tl-cell"><span class="ev gray">휴식·정비</span></div>
+      <div class="tl-cell"><span class="ev gray">경영 복습</span></div>
+      <div class="tl-cell"><span class="ev green">하반기<br>준비 시작</span></div>
+      <div class="tl-cell"><span class="ev green">전공·NCS<br>재정비</span></div>
+      <div class="tl-cell"><span class="ev purple">하반기<br>본격 학습</span></div>
+      <div class="tl-cell"><span class="ev purple">필기 집중</span></div>
+      <div class="tl-cell"><span class="ev purple">면접 준비</span></div>
+      <div class="tl-cell"><span class="ev purple">면접 집중</span></div>
+    </div>
+
+  </div>
+
+  <!-- PRIORITY TABLE -->
+  <div class="section-title">하반기 지원 우선순위 (스펙 완성 기준)</div>
+  <div class="priority-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:160px">기관</th>
+          <th style="width:80px">변화</th>
+          <th>지원 전략 및 근거</th>
+          <th style="width:140px">주요 필기 구성</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="rank-cell">
+              <span class="rank-badge r1">1</span>
+              <span class="rank-name">코레일 하반기</span>
+            </div>
+          </td>
+          <td><span class="tag up">↑ 강화</span></td>
+          <td>
+            철도안전관리자 취득 → 가산점 직결. 토익 800+ 충족 → 어학 만점 처리. 상반기 학습 자산 그대로 활용. 전공(경영)+철도법령+NCS 3트랙 완성.
+            <div class="note-text">※ 상반기 합격 시 Skip / 불합격 시 최우선 재도전</div>
+          </td>
+          <td>NCS + 경영학 + 철도법령</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rank-cell">
+              <span class="rank-badge r2">2</span>
+              <span class="rank-name">국민연금공단</span>
+            </div>
+          </td>
+          <td><span class="tag new">↑ 신규</span></td>
+          <td>
+            서류에서 자격사항 50점 비중 — 컴활1급+한국사1급+철도안전관리자+유통관리사2급 4개 보유 시 서류 경쟁력 최상위. 토익은 700 이상 동점 처리라 점수 영향 없음.
+            <div class="note-text">※ 현재 스펙 대비 하반기 서류 경쟁력 가장 크게 상승하는 기관</div>
+          </td>
+          <td>NCS + 직업기초능력</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rank-cell">
+              <span class="rank-badge r2">2</span>
+              <span class="rank-name">건강보험공단</span>
+            </div>
+          </td>
+          <td><span class="tag same">→ 동일</span></td>
+          <td>
+            600명 대규모 채용, 토익 무요건. 자격증 보유 시 가점 추가. 상반기 접수 놓친 기관이라 하반기 공고 즉시 지원.
+            <div class="note-text">※ 잡알리오(job-alio.go.kr) 알림 설정 필수</div>
+          </td>
+          <td>NCS 100%</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rank-cell">
+              <span class="rank-badge r3">3</span>
+              <span class="rank-name">심평원 하반기</span>
+            </div>
+          </td>
+          <td><span class="tag up">↑ 강화</span></td>
+          <td>
+            하반기 공고 여부 불확실하나 가능성 있음. 상반기 필기 경험 + 자격증 추가로 서류 경쟁력 향상. NCS + 경영학 직결.
+          </td>
+          <td>NCS + 경영학</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rank-cell">
+              <span class="rank-badge r4">4</span>
+              <span class="rank-name">한국전력공사</span>
+            </div>
+          </td>
+          <td><span class="tag new">↑ 신규</span></td>
+          <td>
+            토익 850+ → 어학 환산 만점. 컴활1급(+2점) + 한국사1급(+5점) 자격증 가산점 적용. 하반기 공고 일정 확인 후 도전.
+            <div class="note-text">※ 토익 목표 달성 후 지원 확정</div>
+          </td>
+          <td>NCS 100%</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rank-cell">
+              <span class="rank-badge r5">5</span>
+              <span class="rank-name">발전 5사 사무직</span>
+            </div>
+          </td>
+          <td><span class="tag new">↑ 신규</span></td>
+          <td>
+            서부발전 기준 서류 외국어 60점 비중 — 토익 900+ 시 서류 압도적 유리. 에너지 공기업 계열로 NCS 준비 방향 한전과 겹침. 동서·중부·남부·남동 중 공고 뜨는 곳 선택 지원.
+          </td>
+          <td>NCS + 직업기초능력</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section-title">구간별 체크리스트</div>
+  <div class="checklist">
+    <div class="check-card">
+      <div class="check-card-title"><div class="dot" style="background:var(--teal)"></div>Phase 1 — 지금 당장 (3~4월)</div>
+      <div class="check-item"><div class="check-box done"></div><span>코레일 3/28 필기 — 경영+철도법령+NCS 최종 점검</span></div>
+      <div class="check-item"><div class="check-box"></div><span>코레일 후 3일 내 심평원 NCS 모드 전환</span></div>
+      <div class="check-item"><div class="check-box"></div><span>철도교통안전관리자 4월 시험 접수 확인</span></div>
+      <div class="check-item"><div class="check-box"></div><span>심평원 4/25 필기 응시</span></div>
+    </div>
+    <div class="check-card">
+      <div class="check-card-title"><div class="dot" style="background:var(--amber)"></div>Phase 2 — 자격증 완성 (5~6월)</div>
+      <div class="check-item"><div class="check-box"></div><span>유통관리사 2급 5월 이전 접수 완료</span></div>
+      <div class="check-item"><div class="check-box"></div><span>토익 응시 일정 확정 (5~6월 중 1회)</span></div>
+      <div class="check-item"><div class="check-box"></div><span>유통관리사 2급 6월 취득</span></div>
+      <div class="check-item"><div class="check-box"></div><span>코레일·심평원 최종 결과 확인 및 하반기 전략 조정</span></div>
+    </div>
+    <div class="check-card">
+      <div class="check-card-title"><div class="dot" style="background:var(--green)"></div>Phase 3 — 스펙 완성 (7~8월)</div>
+      <div class="check-item"><div class="check-box"></div><span>토익 870~900+ 취득 완료</span></div>
+      <div class="check-item"><div class="check-box"></div><span>잡알리오·나라일터 하반기 공고 알림 설정</span></div>
+      <div class="check-item"><div class="check-box"></div><span>한전·발전5사 채용 일정 공식 사이트 확인</span></div>
+      <div class="check-item"><div class="check-box"></div><span>하반기 NCS 유형 재정비 (코레일·한전 모두 대비)</span></div>
+    </div>
+    <div class="check-card">
+      <div class="check-card-title"><div class="dot" style="background:var(--purple)"></div>Phase 4 — 하반기 전면 지원 (9~12월)</div>
+      <div class="check-item"><div class="check-box"></div><span>건보공단·코레일·국민연금 서류 즉시 접수</span></div>
+      <div class="check-item"><div class="check-box"></div><span>한전·발전5사 서류 접수 (공고 확인 후)</span></div>
+      <div class="check-item"><div class="check-box"></div><span>10~11월 필기 집중 (다중 기관 동시 대비)</span></div>
+      <div class="check-item"><div class="check-box"></div><span>11~12월 면접 준비 (기관별 PT·토론 유형 파악)</span></div>
+    </div>
+  </div>
+
+  <!-- FOOTER NOTE -->
+  <div class="footer-note">
+    <span class="icon">⚠</span>
+    <span>하반기 일정(건보공단·국민연금·코레일·한전·발전5사)은 기관별 예년 패턴 기준 추정치야. 공식 공고는 <strong>잡알리오(job-alio.go.kr)</strong>, <strong>나라일터(gojobs.go.kr)</strong>, <strong>각 기관 공식 채용 홈페이지</strong>에서 반드시 직접 확인해야 해. 접수 기간이 1~2주로 짧아서 알림 설정 필수.</span>
+  </div>
+
+</div>
+</body>
+</html>
